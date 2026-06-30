@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile — Master The Lekki Headmaster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1D3A;
+    --navy-deep: #061226;
+    --white: #FFFFFF;
+    --offwhite: #F6F7FA;
+    --blue: #1E5FFF;
+    --blue-soft: #E8EFFF;
+    --slate: #5C6B85;
+    --slate-light: #95A2BA;
+    --line: #E2E6ED;
+    --gold: #C9A04E;
+    --gold-soft: #FBF3E1;
+    --green: #1E9E5C;
+    --green-soft: #E8F8EF;
+    --red: #D64545;
+    --red-soft: #FBEAEA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--navy);
+    background: var(--offwhite);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .display { font-family: 'Fraunces', serif; font-weight: 700; letter-spacing: -0.01em; }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+  button { font-family: 'Inter', sans-serif; cursor: pointer; }
+
+  /* ===== APP SHELL ===== */
+  .app-shell { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+
+  /* ===== SIDEBAR (desktop) ===== */
+  .sidebar {
+    background: var(--navy);
+    padding: 26px 20px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    max-height: 100vh;
+  }
+  .sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 28px; flex-shrink: 0; }
+  .sidebar-brand img { width: 28px; height: 28px; }
+  .sidebar-brand span { font-family: 'Fraunces', serif; color: var(--white); font-weight: 700; font-size: 14px; line-height: 1.3; }
+
+  .side-nav { display: flex; flex-direction: column; gap: 3px; flex-shrink: 0; }
+  .side-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--slate-light);
+    transition: background 0.15s, color 0.15s;
+  }
+  .side-nav a .ic { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.8; }
+  .side-nav a:hover { background: rgba(255,255,255,0.05); color: var(--white); }
+  .side-nav a.active { background: rgba(255,255,255,0.08); color: var(--white); }
+  .side-nav a.active .ic { opacity: 1; }
+
+  .sidebar-mid { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; padding: 24px 4px 0; }
+  .sidebar-mid-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 18px 16px; }
+  .sidebar-mid-card .label { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; margin-bottom: 8px; }
+  .sidebar-mid-card p { font-size: 12.5px; color: var(--slate-light); line-height: 1.55; }
+
+  .sidebar-footer { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08); flex-shrink: 0; }
+  .sidebar-user { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 9px; }
+  .sidebar-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+  .sidebar-user-info { overflow: hidden; }
+  .sidebar-user-name { font-size: 13.5px; font-weight: 600; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sidebar-user-plan { font-size: 11.5px; color: var(--slate-light); }
+  .signout-btn {
+    width: 100%;
+    margin-top: 10px;
+    background: none;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--slate-light);
+    padding: 9px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.15s, color 0.15s;
+  }
+  .signout-btn:hover { background: rgba(255,255,255,0.06); color: var(--white); }
+
+  /* ===== MAIN ===== */
+  .main { padding: 36px 40px 100px; width: 100%; max-width: 1100px; margin: 0 auto; }
+  .topbar { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; }
+  .greeting-eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; display: block; }
+  .greeting h1 { font-size: 27px; color: var(--navy); }
+  .plan-badge { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 100px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; }
+  .plan-badge.free { background: var(--blue-soft); color: var(--blue); }
+  .plan-badge.scholar { background: var(--gold-soft); color: var(--gold); }
+  .plan-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  .section { margin-bottom: 28px; }
+  .section-title-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+  .section-title-row h2 { font-size: 17px; color: var(--navy); }
+
+  /* ===== IDENTITY CARD ===== */
+  .identity-card {
+    background: var(--navy);
+    border-radius: 18px;
+    padding: 34px 32px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 36px;
+  }
+  .identity-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 88% 12%, rgba(255,255,255,0.06), transparent 50%);
+  }
+  .identity-avatar {
+    width: 68px; height: 68px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 24px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+    border: 3px solid rgba(255,255,255,0.12);
+  }
+  .identity-info { position: relative; z-index: 2; flex: 1; min-width: 0; }
+  .identity-name { font-family: 'Fraunces', serif; font-size: 22px; color: var(--white); margin-bottom: 4px; }
+  .identity-email { font-size: 13.5px; color: var(--slate-light); }
+  .identity-meta { font-size: 12px; color: var(--slate-light); margin-top: 10px; }
+
+  /* ===== INFO GRID ===== */
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .info-card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+  .info-card .label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--slate-light); margin-bottom: 10px; }
+  .info-card .value { font-family: 'Fraunces', serif; font-size: 19px; color: var(--navy); }
+  .info-card .sub { font-size: 12.5px; color: var(--slate); margin-top: 4px; }
+
+  /* ===== PLAN STATUS CARD ===== */
+  .plan-status-card {
+    border-radius: 16px;
+    padding: 26px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  .plan-status-card.is-free { background: linear-gradient(135deg, var(--gold-soft), #FDF8ED); border: 1px solid #EFE0BC; }
+  .plan-status-card.is-scholar { background: linear-gradient(135deg, var(--green-soft), #F2FBF6); border: 1px solid #BEE6CE; }
+  .plan-status-info h3 { font-size: 16.5px; color: var(--navy); margin-bottom: 6px; }
+  .plan-status-info p { font-size: 13.5px; color: var(--slate); max-width: 420px; }
+  .plan-status-btn { background: var(--navy); color: var(--white); padding: 13px 22px; border-radius: 9px; font-weight: 700; font-size: 14px; white-space: nowrap; border: none; flex-shrink: 0; }
+  .plan-status-check { display: flex; align-items: center; gap: 8px; color: var(--green); font-weight: 700; font-size: 14px; flex-shrink: 0; }
+
+  /* ===== PAYMENT HISTORY ===== */
+  .history-card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .history-row { display: flex; align-items: center; gap: 16px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+  .history-row:last-child { border-bottom: none; }
+  .history-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--green-soft); color: var(--green); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; }
+  .history-info { flex: 1; min-width: 0; }
+  .history-title { font-size: 14.5px; font-weight: 600; color: var(--navy); }
+  .history-sub { font-size: 12.5px; color: var(--slate-light); margin-top: 2px; }
+  .history-amount { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 700; color: var(--navy); flex-shrink: 0; }
+  .history-empty { padding: 32px 22px; text-align: center; color: var(--slate-light); font-size: 13.5px; }
+
+  /* ===== MOBILE SIGN OUT (hidden on desktop, sidebar handles it there) ===== */
+  .mobile-signout {
+    display: none;
+    width: 100%;
+    background: var(--red-soft);
+    border: 1px solid #F3CACA;
+    color: var(--red);
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14.5px;
+    margin-top: 8px;
+  }
+
+  /* ===== BOTTOM NAV (mobile only) ===== */
+  .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--line); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); z-index: 100; }
+  .bottom-nav-inner { display: flex; justify-content: space-around; }
+  .bottom-nav a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 18px; color: var(--slate-light); font-size: 11px; font-weight: 600; border-radius: 10px; transition: color 0.15s; }
+  .bottom-nav a.active { color: var(--blue); }
+  .bottom-nav a .ic { width: 22px; height: 22px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 920px) {
+    .app-shell { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main { padding: 24px 20px 90px; }
+    .bottom-nav { display: block; }
+    .topbar { flex-direction: column; gap: 16px; }
+    .identity-card { flex-direction: column; align-items: flex-start; text-align: left; }
+    .info-grid { grid-template-columns: 1fr; }
+    .plan-status-card { flex-direction: column; align-items: flex-start; }
+    .plan-status-btn { width: 100%; }
+    .mobile-signout { display: block; }
+  }
+  @media (max-width: 480px) {
+    .main { padding: 20px 16px 100px; }
+    .greeting h1 { font-size: 22px; }
+    .identity-card { padding: 26px 24px; }
+  }
+
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- DESKTOP SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img src="logo-white.png" alt="Zenova logo">
+      <span>Master The<br>Lekki Headmaster</span>
+    </div>
+    <nav class="side-nav">
+      <a href="dashboard.html">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>
+        Home
+      </a>
+      <a href="chapters.html">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>
+        Chapters
+      </a>
+      <a href="characters.html">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5M14 16c2.8.2 5 1.6 5 4"/></svg>
+        Characters
+      </a>
+      <a href="quiz.html">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7"/><circle cx="12" cy="17" r="0.3" fill="currentColor"/></svg>
+        Quiz
+      </a>
+      <a href="profile.html" class="active">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        Profile
+      </a>
+    </nav>
+    <div class="sidebar-mid">
+      <div class="sidebar-mid-card">
+        <div class="label">Did you know</div>
+        <p>Your progress is saved automatically to your account — log in from any device to continue.</p>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sideAvatar">—</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sideName">Loading…</div>
+          <div class="sidebar-user-plan" id="sidePlan">—</div>
+        </div>
+      </div>
+      <button class="signout-btn" id="signOutBtn">Sign out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div class="greeting">
+        <span class="greeting-eyebrow">Profile</span>
+        <h1>Your account</h1>
+      </div>
+      <div class="plan-badge free" id="planBadge"><span class="dot"></span> Free plan</div>
+    </div>
+
+    <!-- IDENTITY -->
+    <div class="identity-card">
+      <div class="identity-avatar" id="identityAvatar">—</div>
+      <div class="identity-info">
+        <div class="identity-name" id="identityName">Loading…</div>
+        <div class="identity-email" id="identityEmail">—</div>
+        <div class="identity-meta" id="identityMeta">—</div>
+      </div>
+    </div>
+
+    <!-- INFO GRID -->
+    <div class="section">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="label">Signed in with</div>
+          <div class="value" id="infoAuthMethod">—</div>
+          <div class="sub" id="infoAuthSub">—</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Member since</div>
+          <div class="value" id="infoJoined">—</div>
+          <div class="sub">Welcome to Zenova</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAN STATUS -->
+    <div class="section">
+      <div class="section-title-row"><h2>Plan</h2></div>
+      <div class="plan-status-card is-free" id="planStatusCard">
+        <div class="plan-status-info">
+          <h3 id="planStatusTitle">You're on the Free plan</h3>
+          <p id="planStatusDesc">Chapter 1, the audio summary, and Cast & Characters are unlocked. Upgrade once for the full novel.</p>
+        </div>
+        <button class="plan-status-btn" id="planStatusBtn">Upgrade to Scholar — ₦1,000</button>
+      </div>
+    </div>
+
+    <!-- PAYMENT HISTORY (scholar only) -->
+    <div class="section" id="historySection" style="display: none;">
+      <div class="section-title-row"><h2>Payment history</h2></div>
+      <div class="history-card" id="historyCard">
+        <div class="history-empty">No payment records found.</div>
+      </div>
+    </div>
+
+    <!-- MOBILE SIGN OUT -->
+    <button class="mobile-signout" id="mobileSignOutBtn">Sign out</button>
+  </main>
+
+</div>
+
+<!-- BOTTOM NAV (mobile) -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <a href="dashboard.html">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>
+      Home
+    </a>
+    <a href="chapters.html">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>
+      Chapters
+    </a>
+    <a href="quiz.html">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7"/><circle cx="12" cy="17" r="0.3" fill="currentColor"/></svg>
+      Quiz
+    </a>
+    <a href="profile.html" class="active">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      Profile
+    </a>
+  </div>
+</nav>
+
+<script src="https://checkout.flutterwave.com/v3.js"></script>
+<script type="module">
+  import { auth, db } from "./firebase-config.js";
+  import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  let currentUserData = null;
+
+  function initials(name, email) {
+    if (name && name.trim()) {
+      const parts = name.trim().split(" ");
+      return (parts[0][0] + (parts[1] ? parts[1][0] : "")).toUpperCase();
+    }
+    return (email || "?")[0].toUpperCase();
+  }
+
+  function formatDate(timestamp) {
+    if (!timestamp) return "—";
+    const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+    return date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  }
+
+  function authMethodLabel(user) {
+    const providerId = user.providerData?.[0]?.providerId || "";
+    if (providerId.includes("google")) return { label: "Google", sub: user.email };
+    return { label: "Email & password", sub: user.email };
+  }
+
+  function renderProfile(userData, user) {
+    const plan = userData.plan || "free";
+    const name = userData.name || user.displayName || "";
+    const email = userData.email || user.email;
+
+    // Sidebar
+    document.getElementById('sideAvatar').textContent = initials(name, email);
+    document.getElementById('sideName').textContent = name || email;
+    document.getElementById('sidePlan').textContent = plan === "scholar" ? "Scholar plan" : "Free plan";
+
+    // Plan badge (topbar)
+    const badge = document.getElementById('planBadge');
+    if (plan === "scholar") {
+      badge.className = "plan-badge scholar";
+      badge.innerHTML = `<span class="dot"></span> Scholar plan`;
+    } else {
+      badge.className = "plan-badge free";
+      badge.innerHTML = `<span class="dot"></span> Free plan`;
+    }
+
+    // Identity card
+    document.getElementById('identityAvatar').textContent = initials(name, email);
+    document.getElementById('identityName').textContent = name || "Zenova Student";
+    document.getElementById('identityEmail').textContent = email;
+    document.getElementById('identityMeta').textContent = plan === "scholar"
+      ? "Scholar plan · Full novel unlocked"
+      : "Free plan · Chapter 1 unlocked";
+
+    // Info grid
+    const auth_ = authMethodLabel(user);
+    document.getElementById('infoAuthMethod').textContent = auth_.label;
+    document.getElementById('infoAuthSub').textContent = auth_.sub;
+    document.getElementById('infoJoined').textContent = formatDate(userData.createdAt);
+
+    // Plan status card
+    const planCard = document.getElementById('planStatusCard');
+    const planBtn = document.getElementById('planStatusBtn');
+    if (plan === "scholar") {
+      planCard.className = "plan-status-card is-scholar";
+      document.getElementById('planStatusTitle').textContent = "You're on the Scholar plan";
+      document.getElementById('planStatusDesc').textContent = "All 12 chapters, audio, key points, and quizzes are unlocked for good. No renewals needed.";
+      planBtn.replaceWith(Object.assign(document.createElement('div'), {
+        className: 'plan-status-check',
+        innerHTML: '✓ Fully unlocked'
+      }));
+      document.getElementById('historySection').style.display = "block";
+      renderHistory(userData);
+    } else {
+      planCard.className = "plan-status-card is-free";
+      document.getElementById('planStatusTitle').textContent = "You're on the Free plan";
+      document.getElementById('planStatusDesc').textContent = "Chapter 1, the audio summary, and Cast & Characters are unlocked. Upgrade once for the full novel.";
+    }
+  }
+
+  function renderHistory(userData) {
+    const historyCard = document.getElementById('historyCard');
+    const ref = userData.lastPaymentRef;
+    if (!ref) {
+      historyCard.innerHTML = `<div class="history-empty">No payment records found.</div>`;
+      return;
+    }
+    historyCard.innerHTML = `
+      <div class="history-row">
+        <div class="history-icon">✓</div>
+        <div class="history-info">
+          <div class="history-title">Scholar plan — full novel unlock</div>
+          <div class="history-sub">Ref: ${ref} · ${formatDate(userData.upgradedAt || userData.createdAt)}</div>
+        </div>
+        <div class="history-amount">₦1,000</div>
+      </div>
+    `;
+  }
+
+  function startUpgrade() {
+    const user = auth.currentUser;
+    if (!user) return;
+
+    FlutterwaveCheckout({
+      public_key: "FLWPUBK-95a1bc814459b54534d038c30e24f599-X", // TODO: replace with your real Flutterwave public key
+      tx_ref: `lekki-${user.uid}-${Date.now()}`,
+      amount: 1000,
+      currency: "NGN",
+      payment_options: "card, banktransfer, ussd",
+      customer: {
+        email: user.email,
+        name: currentUserData?.name || user.displayName || "",
+      },
+      customizations: {
+        title: "Master The Lekki Headmaster",
+        description: "Scholar Plan — full novel access",
+        logo: window.location.origin + "/logo-transparent.png",
+      },
+      callback: function (data) {
+        // NOTE: client-side only. For production, verify data.transaction_id
+        // server-side (e.g. via a Cloud Function) before granting access.
+        if (data.status === "successful" || data.status === "completed") {
+          handleUpgradeSuccess(data);
+        }
+      },
+      onclose: function () {},
+    });
+  }
+
+  async function handleUpgradeSuccess(data) {
+    const user = auth.currentUser;
+    if (!user) return;
+    const ref = doc(db, "users", user.uid);
+    await updateDoc(ref, {
+      plan: "scholar",
+      unlockedChapters: Array.from({length: 12}, (_, i) => i + 1),
+      lastPaymentRef: data.transaction_id || data.tx_ref || null,
+      upgradedAt: new Date(),
+    });
+    const snap = await getDoc(ref);
+    currentUserData = snap.data();
+    renderProfile(currentUserData, user);
+    alert("Payment successful! All 12 chapters are now unlocked.");
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      window.location.href = "login.html";
+      return;
+    }
+    try {
+      const ref = doc(db, "users", user.uid);
+      const snap = await getDoc(ref);
+      const userData = snap.exists() ? snap.data() : { plan: "free" };
+      currentUserData = userData;
+      renderProfile(userData, user);
+
+      document.getElementById('planStatusBtn')?.addEventListener('click', startUpgrade);
+    } catch (err) {
+      console.error("Failed to load profile:", err);
+    }
+  });
+
+  async function handleSignOut() {
+    await signOut(auth);
+    window.location.href = "login.html";
+  }
+  document.getElementById('signOutBtn').addEventListener('click', handleSignOut);
+  document.getElementById('mobileSignOutBtn').addEventListener('click', handleSignOut);
+</script>
+
+</body>
+</html>

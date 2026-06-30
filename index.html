@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master The Lekki Headmaster — JAMB Literature, Sorted</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1D3A;
+    --navy-deep: #061226;
+    --white: #FFFFFF;
+    --offwhite: #F6F7FA;
+    --blue: #1E5FFF;
+    --blue-soft: #E8EFFF;
+    --slate: #5C6B85;
+    --slate-light: #95A2BA;
+    --line: #E2E6ED;
+    --gold: #C9A04E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  /* ===== NAV ===== */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 28px;
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand img { width: 34px; height: 34px; }
+  .brand-text {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 16.5px;
+    line-height: 1.15;
+  }
+  .brand-text span {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .nav-cta {
+    background: var(--navy);
+    color: var(--white);
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* ===== HERO (asymmetric, diagonal cut) ===== */
+  .hero {
+    position: relative;
+    padding: 76px 0 0;
+    overflow: hidden;
+    margin-bottom: -1px;
+  }
+  .hero-flex {
+    display: grid;
+    grid-template-columns: 1fr 0.92fr;
+    min-height: 560px;
+    position: relative;
+    padding-bottom: 0;
+  }
+  .hero-left {
+    padding: 50px 0 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 22px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--blue);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .hero h1 {
+    font-size: 50px;
+    line-height: 1.07;
+    color: var(--navy);
+    margin-bottom: 22px;
+    max-width: 540px;
+  }
+  .hero h1 em { font-style: italic; color: var(--blue); }
+  .hero p.lede {
+    font-size: 17.5px;
+    color: var(--slate);
+    max-width: 460px;
+    margin-bottom: 34px;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 30px; }
+  .btn-primary {
+    background: var(--blue);
+    color: var(--white);
+    padding: 15px 26px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 20px -6px rgba(30,95,255,0.4);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--navy);
+    padding: 15px 26px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 15px;
+    border: 1.5px solid var(--line);
+  }
+  .hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 13px;
+    color: var(--slate);
+  }
+  .hero-trust b { color: var(--navy); font-family: 'Fraunces', serif; font-size: 15px; }
+
+  /* The diagonal navy block, right side, bleeds to edge */
+  .hero-right {
+    position: relative;
+    background: var(--navy);
+    clip-path: polygon(18% 0, 100% 0, 100% 100%, 0% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,0.05), transparent 50%);
+  }
+  .hero-logo-mark {
+    width: 220px;
+    height: 220px;
+    opacity: 0.96;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-right-label {
+    position: absolute;
+    bottom: 44px;
+    left: 50%;
+    transform: translateX(-15%);
+    text-align: center;
+    z-index: 2;
+  }
+  .hero-right-label .num {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .hero-right-label .label {
+    font-size: 11px;
+    color: var(--slate-light);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  /* ===== DIAGONAL SECTION DIVIDER (signature, echoes logo blade) ===== */
+  .divider {
+    height: 0;
+    position: relative;
+    margin-top: -1px;
+  }
+  .divider svg { width: 100%; height: 90px; display: block; }
+
+  /* ===== SECTION SHARED ===== */
+  section { padding: 0 0 90px; }
+  .section-offwhite { background: var(--offwhite); }
+  .section-head { max-width: 620px; margin: 0 0 50px; }
+  .section-head.centered { margin: 0 auto 50px; text-align: center; }
+  .section-eyebrow {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .section-head h2 { font-size: 34px; color: var(--navy); margin-bottom: 14px; line-height: 1.18; }
+  .section-head p { color: var(--slate); font-size: 16px; }
+
+  /* ===== FEATURES — staggered zones, not a uniform grid ===== */
+  .feature-zones { display: flex; flex-direction: column; gap: 1px; }
+  .zone-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .zone-label .tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 100px;
+  }
+  .zone-label.free .tag { background: var(--blue-soft); color: var(--blue); }
+  .zone-label.scholar .tag { background: #FBF3E1; color: var(--gold); }
+  .zone-label h3 { font-size: 19px; color: var(--navy); font-weight: 600; }
+  .zone-rule { flex: 1; height: 1px; background: var(--line); }
+
+  .feature-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-bottom: 64px;
+  }
+  .feature-row.scholar { grid-template-columns: repeat(3, 1fr); }
+  .feature-item {
+    padding: 26px 0;
+    border-top: 1.5px solid var(--navy);
+  }
+  .feature-item h4 {
+    font-size: 16.5px;
+    color: var(--navy);
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-family: 'Fraunces', serif;
+  }
+  .feature-item p { font-size: 14px; color: var(--slate); line-height: 1.55; }
+
+  /* ===== PRICING ===== */
+  .pricing-wrap {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1.5px solid var(--line);
+  }
+  .price-card { padding: 44px 38px; background: var(--white); }
+  .price-card.featured {
+    background: var(--navy);
+    position: relative;
+  }
+  .price-badge {
+    position: absolute;
+    top: 32px;
+    right: 38px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+  .price-plan-name { font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--slate); margin-bottom: 14px; }
+  .price-card.featured .price-plan-name { color: var(--slate-light); }
+  .price-amount { font-family: 'Fraunces', serif; font-size: 46px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .price-card.featured .price-amount { color: var(--white); }
+  .price-period { font-size: 14px; color: var(--slate); margin-bottom: 28px; display: block; }
+  .price-card.featured .price-period { color: var(--slate-light); }
+  .price-list { list-style: none; margin-bottom: 30px; }
+  .price-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; color: var(--navy); padding: 9px 0; border-top: 1px solid var(--line); }
+  .price-list li:first-child { border-top: none; }
+  .price-card.featured .price-list li { color: rgba(255,255,255,0.88); border-top: 1px solid rgba(255,255,255,0.1); }
+  .price-list li .dot { color: var(--blue); margin-top: 2px; flex-shrink: 0; font-weight: 700; }
+  .price-card.featured .price-list li .dot { color: var(--gold); }
+  .price-cta { display: block; text-align: center; padding: 15px; border-radius: 9px; font-weight: 700; font-size: 14.5px; }
+  .price-cta.outline { border: 1.5px solid var(--line); color: var(--navy); }
+  .price-cta.solid { background: var(--gold); color: var(--navy-deep); }
+
+  /* ===== STEPS ===== */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .step-num { font-family: 'Fraunces', serif; font-size: 13px; font-weight: 700; color: var(--white); background: var(--navy); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+  .step h3 { font-size: 16px; color: var(--navy); margin-bottom: 8px; font-weight: 600; }
+  .step p { font-size: 14px; color: var(--slate); }
+
+  /* ===== FINAL CTA ===== */
+  .final-cta { background: var(--navy); text-align: center; padding: 90px 0; position: relative; overflow: hidden; }
+  .final-cta-logo { width: 64px; height: 64px; margin: 0 auto 24px; opacity: 0.9; }
+  .final-cta h2 { color: var(--white); font-size: 38px; margin-bottom: 16px; }
+  .final-cta h2 em { color: var(--gold); font-style: italic; }
+  .final-cta p { color: var(--slate-light); font-size: 16px; margin-bottom: 32px; }
+  .btn-gold { background: var(--gold); color: var(--navy-deep); box-shadow: none; }
+
+  /* ===== FOOTER ===== */
+  footer { background: var(--navy-deep); padding: 56px 0 28px; }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 14px; }
+  .footer-brand img { width: 30px; height: 30px; }
+  .footer-brand-text { font-family: 'Fraunces', serif; color: var(--white); font-weight: 700; font-size: 15px; }
+  .footer-col p.desc { font-size: 13.5px; color: var(--slate-light); max-width: 260px; line-height: 1.6; }
+  .footer-col h5 { font-size: 12px; color: var(--slate-light); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; font-weight: 600; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  .footer-col a { font-size: 14px; color: rgba(255,255,255,0.75); }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 26px;
+    font-size: 13px;
+    color: var(--slate-light);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-pay {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--slate-light);
+  }
+  .footer-pay b { color: var(--white); font-weight: 600; }
+
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .hero-flex { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { clip-path: none; min-height: 280px; margin-top: 36px; border-radius: 18px; }
+    .hero h1 { font-size: 36px; }
+    .nav-links { display: none; }
+    .feature-row { grid-template-columns: 1fr 1fr; }
+    .pricing-wrap { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 36px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .section-head h2 { font-size: 28px; }
+    .final-cta h2 { font-size: 28px; }
+  }
+  @media (max-width: 540px) {
+    .hero { padding-top: 60px; }
+    .hero h1 { font-size: 30px; }
+    .feature-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .nav-inner { padding: 14px 20px; }
+    section { padding-bottom: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <img src="logo-transparent.png" alt="Zenova logo">
+      <div class="brand-text">Master The Lekki Headmaster<span>A Zenova Product</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#features">What's Inside</a>
+      <a href="#pricing">Pricing</a>
+      <a href="login.html">Log in</a>
+    </div>
+    <a href="signup.html" class="nav-cta">Start Reading</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-flex">
+      <div class="hero-left">
+        <span class="eyebrow">JAMB / UTME Literature — 2027</span>
+        <h1>Pass the headmaster's <em>exam</em> without rereading every chapter.</h1>
+        <p class="lede">All 12 chapters of The Lekki Headmaster — summarised, narrated, and tested — built for students with three weeks left, not three months.</p>
+        <div class="hero-ctas">
+          <a href="signup.html" class="btn-primary">Unlock full novel — ₦1,000 →</a>
+          <a href="#features" class="btn-secondary">See what's free</a>
+        </div>
+        <div class="hero-trust">
+          <span><b>12</b> chapters covered</span>
+          <span><b>6</b> tools per chapter</span>
+          <span><b>₦1,000</b> one-time</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="logo-white.png" alt="" class="hero-logo-mark">
+        <div class="hero-right-label">
+          <div class="num">Zenova</div>
+          <div class="label">JAMB Prep Series</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="divider">
+  <svg viewBox="0 0 1200 90" preserveAspectRatio="none"><polygon points="0,90 1200,0 1200,90" fill="#0B1D3A"/></svg>
+</div>
+
+<section id="features" style="padding-top: 96px;">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">What's inside</span>
+      <h2>Six tools per chapter, built around how JAMB actually questions this text</h2>
+      <p>One chapter free to try. Everything, unlocked once, for the rest of the novel.</p>
+    </div>
+
+    <div class="feature-zones">
+      <div class="zone-label free">
+        <span class="tag">Free for everyone</span>
+        <div class="zone-rule"></div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-item">
+          <h4>Chapter 1 Summary</h4>
+          <p>The opening chapter compressed into the events that actually show up in exam questions.</p>
+        </div>
+        <div class="feature-item">
+          <h4>Chapter 1 Audio</h4>
+          <p>Listen on your way to school — same content as the summary, for when you can't read.</p>
+        </div>
+        <div class="feature-item">
+          <h4>Cast & Characters</h4>
+          <p>Every character in the novel, their role, and what the headmaster wants you to remember.</p>
+        </div>
+      </div>
+
+      <div class="zone-label scholar">
+        <span class="tag">Scholar plan — ₦1,000</span>
+        <div class="zone-rule"></div>
+      </div>
+      <div class="feature-row scholar">
+        <div class="feature-item">
+          <h4>All 12 Chapter Summaries</h4>
+          <p>Every chapter, compressed the same way as Chapter 1 — start to finish.</p>
+        </div>
+        <div class="feature-item">
+          <h4>All 12 Audio Summaries</h4>
+          <p>The full novel, narrated. Revise on the bus, in bed, between classes.</p>
+        </div>
+        <div class="feature-item">
+          <h4>Key Points, Every Chapter</h4>
+          <p>The exact lines you reread the night before the exam. No fluff, no padding.</p>
+        </div>
+        <div class="feature-item">
+          <h4>12 Chapter Quizzes</h4>
+          <p>Test yourself chapter by chapter before moving on to the next.</p>
+        </div>
+        <div class="feature-item">
+          <h4>General Novel Quiz</h4>
+          <p>Mixed questions across all 12 chapters — the closest simulation to the real JAMB paper.</p>
+        </div>
+        <div class="feature-item">
+          <h4>Lifetime Access</h4>
+          <p>Pay once. No renewals, no expiry before your exam.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-offwhite">
+  <div class="container">
+    <div class="section-head centered">
+      <span class="section-eyebrow">How it works</span>
+      <h2>From confused to confident, in three steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Start with Chapter 1, free</h3>
+        <p>No card, no signup wall. Read or listen, then take the quiz to see how the format works.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Unlock the Scholar plan</h3>
+        <p>Pay ₦1,000 once on Paystack to open all 12 chapters in your account.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Sit the General Novel Quiz</h3>
+        <p>Mixed questions across every chapter — your dry run before JAMB day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <div class="section-head centered">
+      <span class="section-eyebrow">Pricing</span>
+      <h2>One payment. Whole novel.</h2>
+      <p>No subscriptions, no renewals. Pay once, keep access through your exam.</p>
+    </div>
+
+    <div class="pricing-wrap">
+      <div class="price-card">
+        <div class="price-plan-name">Free</div>
+        <div class="price-amount">₦0</div>
+        <span class="price-period">forever</span>
+        <ul class="price-list">
+          <li><span class="dot">+</span> Chapter 1 summary</li>
+          <li><span class="dot">+</span> Chapter 1 audio</li>
+          <li><span class="dot">+</span> Chapter 1 quiz</li>
+          <li><span class="dot">+</span> Full Cast & Characters</li>
+        </ul>
+        <a href="signup.html" class="price-cta outline">Start free</a>
+      </div>
+
+      <div class="price-card featured">
+        <span class="price-badge">Most students choose this</span>
+        <div class="price-plan-name">Scholar</div>
+        <div class="price-amount">₦1,000</div>
+        <span class="price-period">one-time payment</span>
+        <ul class="price-list">
+          <li><span class="dot">+</span> All 12 chapter summaries</li>
+          <li><span class="dot">+</span> All 12 audio summaries</li>
+          <li><span class="dot">+</span> Key points, every chapter</li>
+          <li><span class="dot">+</span> All 12 chapter quizzes</li>
+          <li><span class="dot">+</span> General novel quiz</li>
+        </ul>
+        <a href="signup.html" class="price-cta solid">Unlock Scholar — ₦1,000</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" style="padding-bottom: 0; margin-bottom: -1px;">
+  <div class="container">
+    <img src="logo-white.png" alt="" class="final-cta-logo">
+    <h2>Chapter 1 is free. <em>The exam isn't.</em></h2>
+    <p>Start now — see exactly what's inside before you pay anything.</p>
+    <a href="signup.html" class="btn-primary btn-gold">Open Chapter 1 →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <img src="logo-white.png" alt="Zenova logo">
+          <div class="footer-brand-text">Master The Lekki Headmaster</div>
+        </div>
+        <p class="desc">A Zenova product. Built to help JAMB 2027 candidates master the Literature set text in less time, with less stress.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#features">What's inside</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="signup.html">Start free</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Zenova</h5>
+        <ul>
+          <li><a href="#">JAMB Free Class</a></li>
+          <li><a href="#">CBT Competition</a></li>
+          <li><a href="#">About Zenova</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">Help center</a></li>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Refund policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Zenova. All rights reserved.</span>
+      <div class="footer-pay">Payments secured by <b>Paystack</b></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
